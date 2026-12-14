@@ -2,7 +2,7 @@ import React from 'react'
 import MuiThemeProvider from '@material-ui/styles/ThemeProvider'
 import Button from '@material-ui/core/Button';
 import { withStyles } from '@material-ui/core/styles';
-import { createMuiTheme } from '@material-ui/core/styles';
+import { createTheme } from '@material-ui/core/styles';
 import { ThemeProvider } from '@material-ui/styles';
 import { Grid } from '@material-ui/core';
 import { grey } from '@material-ui/core/colors';
@@ -34,7 +34,7 @@ const ColorButton = withStyles((theme) => ({
     },
 }))(Button);
 
-const theme = createMuiTheme({
+const theme = createTheme({
     palette: {
         primary: {
             // Purple and green play nicely together.
@@ -83,7 +83,7 @@ function QuestionPrompt(props) {
             <React.Fragment marginAutoItem>
                 <h1>Would you like to answer three quick questions?</h1>
                 <br />
-                <Grid container justify='center'>
+                <Grid container justifyContent='center'>
                     <Grid item xs={1}>
                         <ColorButton variant="contained" color="primary" onClick={goAhead}>
                             Yes!
@@ -101,7 +101,7 @@ function QuestionPrompt(props) {
                     </Grid>
                 </Grid>
                 <br />
-                <Grid container justify='center'>
+                <Grid container justifyContent='center'>
                     <Grid item xs={1}>
                         <ColorButton variant="contained" color="primary" onClick={back}>
                             Go back
@@ -115,7 +115,7 @@ function QuestionPrompt(props) {
                     style={customStyles}
                     contentLabel="Example Modal"
                 >
-                    <Grid container alignItems='center' justify='center' direction='column'>
+                    <Grid container alignItems='center' justifyContent='center' direction='column'>
                         <h2 ref={_subtitle => (subtitle = _subtitle)}>Why do we use the questions?</h2>
                         <br />
                         <p>

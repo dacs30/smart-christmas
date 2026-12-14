@@ -108,7 +108,7 @@ export default function ButtonAppBar() {
         style={customStyles}
         contentLabel="Example Modal"
       >
-        <Grid container alignItems='center' justify='center' direction='column'>
+        <Grid container alignItems='center' justifyContent='center' direction='column'>
           <h2 ref={_subtitle => (subtitle = _subtitle)}>About</h2>
           <br />
           <p style={{wordWrap: 'breakWord', width: '75%'}}>

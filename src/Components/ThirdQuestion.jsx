@@ -3,7 +3,7 @@ import MuiThemeProvider from '@material-ui/styles/ThemeProvider'
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
 import { withStyles } from '@material-ui/core/styles';
-import { createMuiTheme } from '@material-ui/core/styles';
+import { createTheme } from '@material-ui/core/styles';
 import { ThemeProvider } from '@material-ui/styles';
 import { Grid } from '@material-ui/core';
 import { grey } from '@material-ui/core/colors';
@@ -20,7 +20,7 @@ const ColorButton = withStyles((theme) => ({
     },
 }))(Button);
 
-const theme = createMuiTheme({
+const theme = createTheme({
     palette: {
       primary: {
         // Purple and green play nicely together.
@@ -63,7 +63,7 @@ export class ThirdQuestion extends Component {
                             />
                         </ThemeProvider>
                         <br />
-                        <Grid container  justify='center'>
+                        <Grid container  justifyContent='center'>
                             <Grid item xs={1}>
                                 <ColorButton variant="contained" color="primary" onClick={this.back}>
                                     Go back

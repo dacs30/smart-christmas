@@ -9,7 +9,7 @@ function App() {
   return (
     <div className="App">
       <Navbar />
-      <Grid container alignItems='center' justify='center' direction='column' style={{minHeight:  '75vh'}}>
+      <Grid container alignItems='center' justifyContent='center' direction='column' style={{minHeight:  '75vh'}}>
         <UserForm fullwidth />
       </Grid>
     </div>

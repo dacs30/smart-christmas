@@ -3,11 +3,10 @@ import MuiThemeProvider from '@material-ui/styles/ThemeProvider'
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
 import { withStyles } from '@material-ui/core/styles';
-import { createMuiTheme } from '@material-ui/core/styles';
+import { createTheme } from '@material-ui/core/styles';
 import { ThemeProvider } from '@material-ui/styles';
 import { Grid } from '@material-ui/core';
 import { grey } from '@material-ui/core/colors';
-
 
 // settings for the top btns
 const ColorButton = withStyles((theme) => ({
@@ -21,7 +20,7 @@ const ColorButton = withStyles((theme) => ({
     },
 }))(Button);
 
-const theme = createMuiTheme({
+const theme = createTheme({
     palette: {
       primary: {
         // Purple and green play nicely together.
@@ -33,9 +32,8 @@ const theme = createMuiTheme({
       },
     },
   });
-  
 
-export class UserNameForm extends Component {
+export class UserEmail extends Component {
 
     continue = e => {
         e.preventDefault();
@@ -51,26 +49,25 @@ export class UserNameForm extends Component {
         const {values, handleChange} = this.props;
         return (
             <MuiThemeProvider>
-                <React.Fragment>
-                        <h1>What's your name?</h1>
+                <React.Fragment marginAutoItem>
+                    <h1>What's your email?</h1>
                         <ThemeProvider theme={theme}>
                             <TextField
-                            //style={{zIndex: '1'}}
                             variant="outlined"  
-                            label="Name"
-                            onChange={handleChange('name')}
-                            defaultValue={values.name}
+                            label ="Email"
+                            onChange={handleChange('email')}
+                            defaultValue={values.email}
                             color='primary'
                             />
                         </ThemeProvider>
                         <br />
-                        <Grid container  justify='center'>
+                        <Grid container  justifyContent='center'>
                             <Grid item xs={1}>
                                 <ColorButton variant="contained" color="primary" onClick={this.back}>
                                     Go back
                                 </ColorButton>
                             </Grid>
-                            <Grid item xs={1}>
+                            <Grid item xs={1    }>
                                 <ColorButton variant="contained" color="primary" onClick={this.continue}>
                                     Continue
                                 </ColorButton>
@@ -82,4 +79,4 @@ export class UserNameForm extends Component {
     }
 }
 
-export default UserNameForm
+export default UserEmail

@@ -34,7 +34,7 @@ function SecondQuestion(props) {
             <React.Fragment marginAutoItem>
                 <h1>What's your favorite movie genre?</h1>
                 <br />
-                <Grid container alignContent='center' justify='center' direction='column' display='flex'>
+                <Grid container alignContent='center' justifyContent='center' direction='column' display='flex'>
                     <Grid item>
                         <ColorButton variant="contained" color="primary" onClick={goAhead}>
                             Action
@@ -67,7 +67,7 @@ function SecondQuestion(props) {
                     </Grid>
                 </Grid>
                 <br />
-                <Grid container justify='center'>
+                <Grid container justifyContent='center'>
                     <Grid item xs={1}>
                         <ColorButton variant="contained" color="primary" onClick={back}>
                             Go back

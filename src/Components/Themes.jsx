@@ -1,8 +1,9 @@
 import React from 'react'
 import MuiThemeProvider from '@material-ui/styles/ThemeProvider'
 import Button from '@material-ui/core/Button';
+import TextField from '@material-ui/core/TextField';
 import { withStyles } from '@material-ui/core/styles';
-import { createMuiTheme } from '@material-ui/core/styles';
+import { createTheme } from '@material-ui/core/styles';
 import { ThemeProvider } from '@material-ui/styles';
 import { Grid } from '@material-ui/core';
 import { grey } from '@material-ui/core/colors';
@@ -22,21 +23,18 @@ const ColorButton = withStyles((theme) => ({
     },
 }))(Button);
 
-const theme = createMuiTheme({
+const theme = createTheme({
     palette: {
       primary: {
-        // Purple and green play nicely together.
         main: grey[700],
       },
       secondary: {
-        // This is green.A700 as hex.
         main: '#11cb5f',
       },
     },
   });
 
-// not passing the number of players
-function NumberOfPlayers(props) {
+function Themes(props) {
 
     const goAhead = e => {
         e.preventDefault();
@@ -48,36 +46,31 @@ function NumberOfPlayers(props) {
         props.prevStep();
     }
 
+
     return (
         <MuiThemeProvider>
             <React.Fragment>
-                <h1>How many players will join?</h1>
+                <h1>Select a theme for the game</h1>
                 <ThemeProvider theme={theme}>
                     <FormControl variant="outlined">
                         <Select
                             labelId="demo-simple-select-outlined-label"
                             id="demo-simple-select-outlined"
-                            onChange={props.handleChange('numberOfPlayers')}
-                            value={props.values.numberOfPlayers}
+                            onChange={props.handleChange('theme')}
+                            value={props.values.theme}
                             color='primary'
                             displayEmpty
                         >
-                            <MenuItem value=''>2</MenuItem>
-                            <MenuItem value={3}>3</MenuItem>
-                            <MenuItem value={4}>4</MenuItem>
-                            <MenuItem value={5}>5</MenuItem>
-                            <MenuItem value={6}>6</MenuItem>
-                            <MenuItem value={7}>7</MenuItem>
-                            <MenuItem value={8}>8</MenuItem>
-                            <MenuItem value={9}>9</MenuItem>
-                            <MenuItem value={10}>10</MenuItem>
-                            <MenuItem value={11}>11</MenuItem>
-                            <MenuItem value={12}>12</MenuItem>
+                            <MenuItem value=''>None</MenuItem>
+                            <MenuItem value={3}>Coffe Mug</MenuItem>
+                            <MenuItem value={4}>WPI</MenuItem>
+                            <MenuItem value={5}>Movies</MenuItem>
+                            <MenuItem value={6}>Fun</MenuItem>
                         </Select>
                     </FormControl>
                 </ThemeProvider>
                 <br />
-                <Grid container justify='center'>
+                <Grid container justifyContent='center'>
                     <Grid item xs={1}>
                         <ColorButton variant="contained" color="primary" onClick={back}>
                             Go back
@@ -94,4 +87,4 @@ function NumberOfPlayers(props) {
     )
 }
 
-export default NumberOfPlayers
+export default Themes
