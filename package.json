@@ -19,7 +19,7 @@
     "preview": "vite preview",
     "test": "vitest --passWithNoTests",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d build --nojekyll"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^8.0.0",
